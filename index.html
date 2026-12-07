@@ -71,7 +71,7 @@
 
     .countdown {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: .25rem;
       padding-top: .8rem;
       border-top: 1px solid var(--line);
@@ -142,8 +142,15 @@
 
     [hidden] { display: none; }
 
-    @media (max-width: 36rem) {
+    @media (max-width: 42rem) {
       .exams { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 24rem) {
+      .countdown {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: .6rem;
+      }
     }
   </style>
 </head>
@@ -197,6 +204,8 @@
 
   <template id="timer">
     <div class="countdown" role="timer" aria-label="Осталось до экзамена">
+      <div><span class="value"></span><span class="unit">мес.</span></div>
+      <div><span class="value"></span><span class="unit">нед.</span></div>
       <div><span class="value"></span><span class="unit">дни</span></div>
       <div><span class="value"></span><span class="unit">часы</span></div>
       <div><span class="value"></span><span class="unit">мин.</span></div>
@@ -205,6 +214,7 @@
     <p class="status" hidden>Время начала наступило</p>
   </template>
   <script>
+    const yekaterinburgOffset = 5 * 60 * 60 * 1000;
     const timer = document.getElementById("timer");
     const exams = Array.from(document.querySelectorAll(".exam"), (card) => {
       card.append(timer.content.cloneNode(true));
@@ -217,21 +227,42 @@
       };
     });
 
+    function addCalendarMonths(date, months) {
+      const year = date.getUTCFullYear();
+      const month = date.getUTCMonth() + months;
+      const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+      const result = new Date(date);
+      result.setUTCFullYear(year, month, Math.min(date.getUTCDate(), lastDay));
+      return result;
+    }
+
     function updateCountdowns() {
-      const now = Date.now();
+      // Shift the clock so UTC date methods operate on Yekaterinburg calendar fields.
+      const now = new Date(Math.floor(Date.now() / 1000) * 1000 + yekaterinburgOffset);
       for (const exam of exams) {
         const date = exam.date ?? exam.card.querySelector(":checked").value;
-        const start = Date.parse(date + "T10:00:00+05:00");
-        const remaining = Math.ceil((start - now) / 1000);
-        const started = remaining <= 0;
+        const start = new Date(date + "T10:00:00Z");
+        const started = now >= start;
         exam.face.hidden = started;
         exam.status.hidden = !started;
         if (started) continue;
 
-        exam.values[0].textContent = String(Math.floor(remaining / 86400));
-        exam.values[1].textContent = String(Math.floor(remaining / 3600) % 24).padStart(2, "0");
-        exam.values[2].textContent = String(Math.floor(remaining / 60) % 60).padStart(2, "0");
-        exam.values[3].textContent = String(remaining % 60).padStart(2, "0");
+        let months = (start.getUTCFullYear() - now.getUTCFullYear()) * 12
+          + start.getUTCMonth() - now.getUTCMonth();
+        let monthBoundary = addCalendarMonths(now, months);
+        if (monthBoundary > start) {
+          months -= 1;
+          monthBoundary = addCalendarMonths(now, months);
+        }
+
+        const remaining = (start - monthBoundary) / 1000;
+        const days = Math.floor(remaining / 86400);
+        exam.values[0].textContent = String(months);
+        exam.values[1].textContent = String(Math.floor(days / 7));
+        exam.values[2].textContent = String(days % 7);
+        exam.values[3].textContent = String(Math.floor(remaining / 3600) % 24).padStart(2, "0");
+        exam.values[4].textContent = String(Math.floor(remaining / 60) % 60).padStart(2, "0");
+        exam.values[5].textContent = String(remaining % 60).padStart(2, "0");
       }
     }
 
