@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f1">
+  <meta name="description" content="Обратный отсчёт до ЕГЭ по русскому языку, профильной математике, физике и информатике по времени Екатеринбурга.">
+  <title>До ЕГЭ 2027</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px/1.5 system-ui, sans-serif;
+      background: #f5f4f1;
+      color: #242522;
+      --muted: #605e57;
+      --line: #dedcd5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body { margin: 0; }
+
+    main {
+      width: min(100% - 2rem, 45rem);
+      margin-inline: auto;
+      padding-block: clamp(2rem, 8vw, 5rem) 2rem;
+    }
+
+    h1, h2, p { margin: 0; }
+
+    h1 {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 650;
+      letter-spacing: -.06em;
+      line-height: 1;
+    }
+
+    header p { margin-top: .8rem; color: var(--muted); }
+
+    .exams {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .75rem;
+      margin-top: 1.75rem;
+    }
+
+    .exam {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      min-width: 0;
+      padding: clamp(1rem, 4vw, 1.35rem);
+      background: #fcfbf9;
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+    }
+
+    h2 {
+      font-size: 1.125rem;
+      font-weight: 650;
+      line-height: 1.3;
+    }
+
+    .date, footer, .unit {
+      color: var(--muted);
+      font-size: .875rem;
+    }
+
+    .date { display: block; margin-top: .4rem; }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .25rem;
+      padding-top: .8rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .value, .unit { display: block; }
+
+    .value {
+      font-size: clamp(1.45rem, 5.5vw, 1.85rem);
+      line-height: 1.15;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -.045em;
+    }
+
+    .unit { margin-top: .15rem; }
+
+    fieldset {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .3rem;
+      border: 0;
+      margin: .25rem 0 0;
+      padding: 0;
+      min-width: 0;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .day { cursor: pointer; }
+
+    .day span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 1.85rem;
+      padding-inline: .5rem;
+      border: 1px solid var(--line);
+      border-radius: .3rem;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .day input:checked + span {
+      color: #242522;
+      background: #eeece6;
+      border-color: #9c988b;
+      font-weight: 650;
+    }
+
+    .day input:focus-visible + span, a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+
+    .status { padding-top: .8rem; border-top: 1px solid var(--line); }
+
+    footer { margin-top: 1.2rem; }
+
+    a { color: inherit; text-underline-offset: .15em; }
+
+    [hidden] { display: none; }
+
+    @media (max-width: 36rem) {
+      .exams { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>До ЕГЭ 2027</h1>
+      <p>Основной период · 10:00 по Екатеринбургу</p>
+    </header>
+
+    <div class="exams">
+      <article class="exam">
+        <div>
+          <h2>Русский язык</h2>
+          <time class="date" datetime="2027-06-04">4 июня, пятница</time>
+        </div>
+      </article>
+      <article class="exam">
+        <div>
+          <h2>Профильная математика</h2>
+          <time class="date" datetime="2027-06-07">7 июня, понедельник</time>
+        </div>
+      </article>
+      <article class="exam">
+        <div>
+          <h2>Физика</h2>
+          <time class="date" datetime="2027-06-10">10 июня, четверг</time>
+        </div>
+      </article>
+      <article class="exam">
+        <div>
+          <h2>Информатика</h2>
+          <fieldset>
+            <legend class="visually-hidden">Дата ЕГЭ по информатике</legend>
+            <label class="day">
+              <input class="visually-hidden" type="radio" name="informatics" value="2027-06-18" checked>
+              <span>18 июня</span>
+            </label>
+            <label class="day">
+              <input class="visually-hidden" type="radio" name="informatics" value="2027-06-19">
+              <span>19 июня</span>
+            </label>
+          </fieldset>
+        </div>
+      </article>
+    </div>
+
+    <noscript><p>Для обратного отсчёта включите JavaScript.</p></noscript>
+    <footer>Даты предварительные · <a href="https://regulation.gov.ru/projects/172223/">проект расписания</a></footer>
+  </main>
+
+  <template id="timer">
+    <div class="countdown" role="timer" aria-label="Осталось до экзамена">
+      <div><span class="value"></span><span class="unit">дни</span></div>
+      <div><span class="value"></span><span class="unit">часы</span></div>
+      <div><span class="value"></span><span class="unit">мин.</span></div>
+      <div><span class="value"></span><span class="unit">сек.</span></div>
+    </div>
+    <p class="status" hidden>Время начала наступило</p>
+  </template>
+  <script>
+    const timer = document.getElementById("timer");
+    const exams = Array.from(document.querySelectorAll(".exam"), (card) => {
+      card.append(timer.content.cloneNode(true));
+      return {
+        card,
+        date: card.querySelector("time")?.dateTime,
+        face: card.querySelector(".countdown"),
+        status: card.querySelector(".status"),
+        values: card.querySelectorAll(".value"),
+      };
+    });
+
+    function updateCountdowns() {
+      const now = Date.now();
+      for (const exam of exams) {
+        const date = exam.date ?? exam.card.querySelector(":checked").value;
+        const start = Date.parse(date + "T10:00:00+05:00");
+        const remaining = Math.ceil((start - now) / 1000);
+        const started = remaining <= 0;
+        exam.face.hidden = started;
+        exam.status.hidden = !started;
+        if (started) continue;
+
+        exam.values[0].textContent = String(Math.floor(remaining / 86400));
+        exam.values[1].textContent = String(Math.floor(remaining / 3600) % 24).padStart(2, "0");
+        exam.values[2].textContent = String(Math.floor(remaining / 60) % 60).padStart(2, "0");
+        exam.values[3].textContent = String(remaining % 60).padStart(2, "0");
+      }
+    }
+
+    document.querySelector("fieldset").addEventListener("change", updateCountdowns);
+    document.addEventListener("visibilitychange", updateCountdowns);
+    updateCountdowns();
+    setInterval(updateCountdowns, 250);
+  </script>
+</body>
+</html>
