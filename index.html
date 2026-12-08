@@ -220,9 +220,6 @@
         </div>
       </article>
     </div>
-
-    <noscript><p>Для обратного отсчёта включите JavaScript.</p></noscript>
-    <footer>Даты предварительные · <a href="https://regulation.gov.ru/projects/172223/">проект расписания</a></footer>
   </main>
 
   <template id="timer">
@@ -260,7 +257,6 @@
     }
 
     function updateCountdowns() {
-      // Shift the clock so UTC date methods operate on Yekaterinburg calendar fields.
       const now = new Date(Math.floor(Date.now() / 1000) * 1000 + yekaterinburgOffset);
       for (const exam of exams) {
         const date = exam.date ?? exam.card.querySelector(":checked").value;
